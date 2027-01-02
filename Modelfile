@@ -1,0 +1,12 @@
+FROM ./gaul-baku.gguf
+TEMPLATE """<|start_header_id|>system<|end_header_id|>
+
+{{ .System }}<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+{{ .Prompt }}<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+{{ .Response }}<|eot_id|>"""
+SYSTEM """Kamu mengubah kalimat bahasa gaul menjadi bahasa Indonesia baku tanpa mengubah maknanya. Jawab hanya dengan kalimat hasilnya."""
+PARAMETER temperature 0
+PARAMETER num_predict 120
+PARAMETER stop "<|eot_id|>"
